@@ -64,7 +64,7 @@ export function AppHeader({
         <button type="button" aria-label="Back" onClick={onBack} className="grid h-10 w-10 place-items-center">
           <BackIcon />
         </button>
-        <h1 className="truncate text-center text-[13px] font-semibold">{title}</h1>
+        <h1 className="truncate text-center text-[17px] font-semibold">{title}</h1>
         <div className="relative justify-self-end">
           {showMenu && onMenuAction ? (
           <button

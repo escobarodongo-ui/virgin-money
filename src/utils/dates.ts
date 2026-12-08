@@ -14,7 +14,7 @@ export function formatGroupDate(iso: string): string {
   const date = asDate(iso);
   const weekday = new Intl.DateTimeFormat("en-AU", { weekday: "long" }).format(date);
   const rest = new Intl.DateTimeFormat("en-AU", {
-    day: "numeric",
+    day: "2-digit",
     month: "long",
     year: "numeric",
   }).format(date);

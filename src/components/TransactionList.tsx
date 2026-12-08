@@ -22,14 +22,16 @@ export function TransactionList({
     <div>
       {groups.map((group) => (
         <TransactionDateGroup key={group.key} label={group.label}>
-          {group.transactions.map((transaction) => (
-            <TransactionRow
-              key={transaction.id}
-              transaction={transaction}
-              showCents={showCents}
-              onSelect={onSelect}
-            />
-          ))}
+          <div className="mx-3 overflow-hidden rounded-2xl bg-white">
+            {group.transactions.map((transaction) => (
+              <TransactionRow
+                key={transaction.id}
+                transaction={transaction}
+                showCents={showCents}
+                onSelect={onSelect}
+              />
+            ))}
+          </div>
         </TransactionDateGroup>
       ))}
     </div>

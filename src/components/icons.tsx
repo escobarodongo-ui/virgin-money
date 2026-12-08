@@ -9,58 +9,78 @@ const stroke = {
   strokeLinejoin: "round" as const,
 };
 
+const brandRed = "#e02009";
+
 export function BackIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M19 12H6" />
-      <path d="M11 6.5 5.5 12 11 17.5" />
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21.2 13H6.4" />
+      <path d="M11.6 7.2 5.6 13l6 5.8" />
     </svg>
   );
 }
 
 export function VerticalEllipsis() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
-      <circle cx="12" cy="12" r="8.2" />
-      <circle cx="8.2" cy="12" r="1.05" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="12" r="1.05" fill="currentColor" stroke="none" />
-      <circle cx="15.8" cy="12" r="1.05" fill="currentColor" stroke="none" />
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <circle cx="13" cy="13" r="9.1" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <circle cx="8.7" cy="13" r="1.45" fill="currentColor" />
+      <circle cx="13" cy="13" r="1.45" fill="currentColor" />
+      <circle cx="17.3" cy="13" r="1.45" fill="currentColor" />
     </svg>
   );
 }
-
-const rose = {
-  width: 22,
-  height: 22,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "#c56b76",
-  strokeWidth: 1.5,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true as const,
-};
 
 export function StatementIcon() {
+  return <ParcelIcon />;
+}
+
+function DollarSign({ cx, cy, scale = 1 }: { cx: number; cy: number; scale?: number }) {
+  const s = scale;
   return (
-    <svg {...rose}>
-      <path d="M8 4.2h2.2M13.8 4.2H16" />
-      <rect x="4.2" y="5.4" width="15.6" height="14.2" rx="1.8" />
-      <path d="M4.2 9.4h15.6" />
-      <path d="M13.2 15.2h3.4" />
+    <g>
+      <path d={`M${cx} ${cy - 3.55 * s}v${7.1 * s}`} />
+      <path
+        d={`M${cx + 1.85 * s} ${cy - 1.55 * s}
+          C${cx + 1.85 * s} ${cy - 3.05 * s} ${cx - 1.95 * s} ${cy - 3.05 * s} ${cx - 1.95 * s} ${cy - 1.5 * s}
+          C${cx - 1.95 * s} ${cy - 0.25 * s} ${cx + 1.95 * s} ${cy + 0.15 * s} ${cx + 1.95 * s} ${cy + 1.5 * s}
+          C${cx + 1.95 * s} ${cy + 3.05 * s} ${cx - 1.85 * s} ${cy + 3.05 * s} ${cx - 1.85 * s} ${cy + 1.6 * s}`}
+      />
+    </g>
+  );
+}
+
+function DollarCoin({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r="5.6" />
+      <DollarSign cx={cx} cy={cy} />
+    </g>
+  );
+}
+
+/** Incoming “From:” mark: two red dollar coins and two corner arrows. */
+export function FromPersonIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke={brandRed} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+      <DollarCoin cx={21.4} cy={10.4} />
+      <DollarCoin cx={10.6} cy={21.6} />
+      <path d="M15 4.7C11 5.4 8.2 7.6 7.6 11.4" />
+      <path d="M4.6 8.2 7.2 12.4 10.8 9.4" />
+      <path d="M17 27.3c4-0.7 6.8-2.9 7.4-6.7" />
+      <path d="M27.4 23.8 24.8 19.6 21.2 22.6" />
     </svg>
   );
 }
 
-export function FromPersonIcon() {
+/** Merchant mark: red parcel with a split lid and a lower-right dash. */
+export function ParcelIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <g fill="#c56b76">
-        <circle cx="15.6" cy="6.7" r="2.15" />
-        <path d="M11.4 11.4c1.5-.7 3.1-.8 4.4-.2 1.3 1.8 2 3.6 2.2 5.8h-6.2c.2-1.5.5-3 .1-4.2-.3-.8-.1-1.2-.5-1.4Z" />
-        <circle cx="9.1" cy="8.5" r="2.55" />
-        <path d="M3.6 18.8c.35-3.7 2.55-5.7 5.5-5.7s5.05 2 5.45 5.7H3.6Z" />
-      </g>
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke={brandRed} strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+      <rect x="3.15" y="3.6" width="17.7" height="16.8" rx="2.2" />
+      <path d="M3.15 8.15h17.7" />
+      <path d="M12 3.6v4.55" />
+      <path d="M15.2 16.15h2.9" strokeWidth="1.7" />
     </svg>
   );
 }
@@ -91,27 +111,27 @@ export function MoreIcon() {
 
 export function ChevronIcon() {
   return (
-    <svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true" className="shrink-0 text-ink-soft" {...stroke} strokeWidth={1.7}>
-      <path d="M2 1.5 7.5 7 2 12.5" />
+    <svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true" className="shrink-0" fill="none" stroke="#8a8a8f" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1.4 1.6 6.3 7 1.4 12.4" />
     </svg>
   );
 }
 
 export function DotsIcon() {
   return (
-    <svg width="4" height="16" viewBox="0 0 4 16" aria-hidden="true" className="text-[#8e8e93]">
-      <circle cx="2" cy="2.2" r="1.35" fill="currentColor" />
-      <circle cx="2" cy="8" r="1.35" fill="currentColor" />
-      <circle cx="2" cy="13.8" r="1.35" fill="currentColor" />
+    <svg width="6" height="18" viewBox="0 0 6 18" aria-hidden="true">
+      <circle cx="3" cy="2.4" r="1.45" fill="#6e6e73" />
+      <circle cx="3" cy="9" r="1.45" fill="#6e6e73" />
+      <circle cx="3" cy="15.6" r="1.45" fill="#6e6e73" />
     </svg>
   );
 }
 
 export function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#8e8e93" strokeWidth="1.6" strokeLinecap="round">
-      <circle cx="7.6" cy="7.6" r="5.2" />
-      <path d="m11.6 11.6 3.6 3.6" />
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#3a3a3c" strokeWidth="1.75" strokeLinecap="round">
+      <circle cx="9.2" cy="9.2" r="5.6" />
+      <path d="m13.4 13.4 4.3 4.3" />
     </svg>
   );
 }

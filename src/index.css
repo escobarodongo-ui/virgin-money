@@ -3,12 +3,12 @@
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-virgin: "Caveat", cursive;
-  --color-brand: oklch(57.5% 0.22 31);
+  --color-brand: #e02009;
   --color-app-bg: oklch(95.5% 0.004 285);
   --color-ink: oklch(27% 0.01 285);
   --color-ink-soft: oklch(58% 0.008 285);
   --color-line: oklch(92.5% 0.004 285);
-  --color-positive: oklch(38% 0.17 285);
+  --color-positive: #4e2891;
   --color-nav-ink: oklch(45% 0.008 285);
   --color-background: oklch(100% 0 0);
   --color-foreground: oklch(12.9% 0.042 264.695);

@@ -61,11 +61,12 @@ export function AccountScreen({
   };
 
   return (
-    <div className="min-h-full bg-white pb-[calc(76px+env(safe-area-inset-bottom))]">
+    <div className="min-h-full bg-[#f2f2f4] pb-[calc(96px+env(safe-area-inset-bottom))]">
       <AppHeader title={account.name} onBack={onBack} onMenuAction={onMenu} />
       <AccountSummary
         account={account}
         balance={balance}
+        currentBalance={balances.current}
         showCents={showCents}
         detailsOpen={detailsOpen}
         roundUpsOn={roundUpsOn}

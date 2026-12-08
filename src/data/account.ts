@@ -2,8 +2,8 @@ import type { Account } from "../types";
 import { transactions } from "./transactions";
 import { roundMoney } from "../utils/money";
 
-/** Shown balance. Opening is derived so this stays equal to the ledger. */
-export const displayedBalance = 7.47;
+/** Available balance shown on the account screen. Opening is derived so this stays equal to the ledger. */
+export const displayedBalance = 450.02;
 
 const movement = roundMoney(transactions.reduce((sum, item) => sum + item.amount, 0));
 
@@ -13,9 +13,9 @@ export const account: Account = {
   holderName: "Alex Morgan",
   holderFirstName: "Alex",
   type: "Transaction",
-  currency: "USD",
-  currencyName: "US dollar",
-  displayIdentifier: "0000 111 000024581",
-  maskedIdentifier: "0000 111 •••••4581",
+  currency: "AUD",
+  currencyName: "Australian dollar",
+  displayIdentifier: "122-778 860127461",
+  maskedIdentifier: "122-778 •••••7461",
   openingBalance: roundMoney(displayedBalance - movement),
 };
