@@ -35,7 +35,7 @@ export function AccountSummary({
 }) {
   return (
     <>
-      <div className="bg-brand px-5 pt-1 pb-5 text-white">
+      <div className="bg-brand px-5 pt-1 pb-5 text-center text-white">
         <div className="text-[34px] leading-none font-semibold tracking-tight">{formatBalance(balance, showCents)}</div>
         <div className="mt-2 text-[15px] leading-5 font-normal">
           {formatBalance(currentBalance, showCents)} Current balance
