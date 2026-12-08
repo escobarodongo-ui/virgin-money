@@ -70,6 +70,10 @@ Open http://127.0.0.1:5173 and choose **Load sample**, or drop an mp4, mov, webm
 
 `models.detector: auto` uses EasyOCR when that package imports, otherwise OpenCV + Tesseract. Set it to `easyocr` or `paddleocr` after installing those weights. Long videos are decoded once and detections are written in `chunk_frames` batches under the project folder (`data/projects/<id>`), so a re-run does not repeat finished chunks.
 
+## Netlify
+
+Netlify builds the Vite app from `frontend/` and publishes `frontend/dist/` using the root `netlify.toml`. The static deploy supports opening local videos in the browser. It does not run the FastAPI backend, so the **Load sample** button and server-side processing require the local or Docker setup.
+
 ## Docker
 
 ```bash
